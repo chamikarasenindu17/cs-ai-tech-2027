@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS AI TECH 🔥🔥 | AI Creative Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rgb-speed: 6s;
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #06060b;
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-cyber {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    /* Animated RGB Hue Rotation & Gradients */
+    @keyframes rgbCycle {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+
+    @keyframes rgbGradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .rgb-text {
+      background: linear-gradient(90deg, #ff0055, #ff9900, #00ff88, #00d4ff, #aa00ff, #ff0055);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: rgbGradientMove var(--rgb-speed) ease infinite;
+    }
+
+    .rgb-border-box {
+      position: relative;
+      background: #0d0e17;
+      border-radius: 1.25rem;
+      z-index: 1;
+    }
+
+    .rgb-border-box::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 1.35rem;
+      background: linear-gradient(45deg, #ff0055, #ffaa00, #00ff88, #00d4ff, #9d00ff, #ff0055);
+      background-size: 400% 400%;
+      animation: rgbGradientMove var(--rgb-speed) linear infinite;
+      z-index: -1;
+      opacity: 0.85;
+      transition: opacity 0.3s ease;
+    }
+
+    .rgb-border-box:hover::before {
+      opacity: 1;
+      filter: blur(2px);
+    }
+
+    .rgb-btn {
+      background: linear-gradient(90deg, #ff0055, #ff7700, #00d4ff, #9d00ff, #ff0055);
+      background-size: 300% 300%;
+      animation: rgbGradientMove var(--rgb-speed) ease infinite;
+      color: #ffffff;
+      font-weight: 700;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .rgb-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 25px rgba(0, 212, 255, 0.5);
+    }
+
+    .rgb-glow-bg {
+      background: radial-gradient(circle at 50% 50%, rgba(255, 0, 85, 0.16), rgba(0, 212, 255, 0.12), transparent 70%);
+      animation: rgbCycle var(--rgb-speed) linear infinite;
+    }
+
+    /* Transparency Checkerboard */
+    .checkerboard {
+      background-color: #161822;
+      background-image: 
+        linear-gradient(45deg, #222536 25%, transparent 25%), 
+        linear-gradient(-45deg, #222536 25%, transparent 25%), 
+        linear-gradient(45deg, transparent 75%, #222536 75%), 
+        linear-gradient(-45deg, transparent 75%, #222536 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #06060b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #ff0055, #00d4ff);
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Ambient RGB Background Glow -->
+  <div class="fixed inset-0 pointer-events-none rgb-glow-bg z-0"></div>
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-50 backdrop-blur-xl bg-[#06060b]/80 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl rgb-btn flex items-center justify-center font-cyber font-black text-lg shadow-lg">
+          CS
+        </div>
+        <span class="font-cyber font-black text-xl sm:text-2xl tracking-wider rgb-text">
+          CS AI TECH 🔥🔥
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-300">
+        <a href="#services" class="hover:text-white transition">AI Services</a>
+        <a href="#studio" class="hover:text-white transition">AI Studio</a>
+        <a href="#contact" class="hover:text-white transition">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button id="rgbSpeedBtn" onclick="cycleRgbSpeed()" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-cyan-300 transition flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+          RGB: <span id="rgbSpeedLabel">Normal</span>
+        </button>
+        <a href="#studio" class="rgb-btn px-4 py-2 rounded-xl text-xs sm:text-sm">
+          Launch Studio
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative z-10 pt-14 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-slate-300 mb-6">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      Developed by <strong class="text-white">Chamikara Senindu</strong>
+    </div>
+
+    <h1 class="font-cyber text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight mb-6 leading-tight">
+      NEXT-GEN <span class="rgb-text">AI CREATIVE</span><br />
+      STUDIO PLATFORM
+    </h1>
+
+    <p class="max-w-2xl mx-auto text-slate-400 text-base sm:text-lg mb-10">
+      Prompt එකක් Type කර හෝ Code එකක් ලබා දී AI Photos, Live AI Videos, සහ AI Background Removal සැනෙකින් නිර්මාණය කරගන්න.
+    </p>
+
+    <div class="flex flex-wrap items-center justify-center gap-4">
+      <a href="#studio" onclick="switchTab('photo')" class="rgb-btn px-7 py-3.5 rounded-xl text-sm sm:text-base">
+        🎨 Create AI Photo
+      </a>
+      <a href="#studio" onclick="switchTab('video')" class="px-7 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 font-bold text-sm sm:text-base transition">
+        🎬 Create AI Video
+      </a>
+      <a href="#studio" onclick="switchTab('bg')" class="px-7 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 font-bold text-sm sm:text-base transition">
+        ✂️ Remove Background
+      </a>
+    </div>
+  </section>
+
+  <!-- Services Showcase with Custom Live Canvas Thumbnails -->
+  <section id="services" class="relative z-10 py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="font-cyber text-3xl sm:text-4xl font-bold mb-3">
+        OUR <span class="rgb-text">AI SERVICES</span>
+      </h2>
+      <p class="text-slate-400 text-sm sm:text-base">
+        සෑම සේවාවකටම අදාළ Live AI Preview Thumbnails පහතින් බලන්න
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      
+      <!-- Card 1: AI Photo Creator Thumbnail -->
+      <div class="rgb-border-box p-5 flex flex-col justify-between group">
+        <div>
+          <div class="relative rounded-xl overflow-hidden mb-5 aspect-video bg-slate-900 border border-white/10">
+            <canvas id="thumbPhotoCanvas" width="480" height="270" class="w-full h-full object-cover"></canvas>
+            <div class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-md text-[11px] font-bold text-pink-400 border border-pink-500/30">
+              AI PHOTO THUMBNAIL
+            </div>
+          </div>
+          <h3 class="font-cyber text-xl font-bold text-white mb-2">1. AI Photo Create</h3>
+          <p class="text-slate-400 text-sm mb-5 leading-relaxed">
+            ඔබට අවශ්‍ය දේ Type කර හෝ JSON / Prompt Code එකක් ලබා දී උසස් තත්ත්වයේ AI ඡායාරූප නිර්මාණය කර Download කරගන්න.
+          </p>
+        </div>
+        <button onclick="openTool('photo')" class="w-full rgb-btn py-3 rounded-xl text-sm">
+          Open AI Photo Tool →
+        </button>
+      </div>
+
+      <!-- Card 2: AI Video Creator Live Video Thumbnail -->
+      <div class="rgb-border-box p-5 flex flex-col justify-between group">
+        <div>
+          <div class="relative rounded-xl overflow-hidden mb-5 aspect-video bg-slate-900 border border-white/10">
+            <canvas id="thumbVideoCanvas" width="480" height="270" class="w-full h-full object-cover"></canvas>
+            <div class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-red-600/90 backdrop-blur-md text-[11px] font-bold text-white flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+              LIVE AI VIDEO
+            </div>
+          </div>
+          <h3 class="font-cyber text-xl font-bold text-white mb-2">2. AI Video Create</h3>
+          <p class="text-slate-400 text-sm mb-5 leading-relaxed">
+            Text prompt එකක් හෝ Video Scene Code එකක් ඇතුළත් කර සජීවී (Live) AI Animation වීඩියෝ සාදාගන්න.
+          </p>
+        </div>
+        <button onclick="openTool('video')" class="w-full rgb-btn py-3 rounded-xl text-sm">
+          Open AI Video Tool →
+        </button>
+      </div>
+
+      <!-- Card 3: AI Background Remove Live Video Thumbnail -->
+      <div class="rgb-border-box p-5 flex flex-col justify-between group">
+        <div>
+          <div class="relative rounded-xl overflow-hidden mb-5 aspect-video checkerboard border border-white/10">
+            <canvas id="thumbBgCanvas" width="480" height="270" class="w-full h-full object-cover"></canvas>
+            <div class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-emerald-600/90 backdrop-blur-md text-[11px] font-bold text-white flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+              LIVE BG REMOVE VIDEO
+            </div>
+          </div>
+          <h3 class="font-cyber text-xl font-bold text-white mb-2">3. AI Background Remove</h3>
+          <p class="text-slate-400 text-sm mb-5 leading-relaxed">
+            ඕනෑම ඡායාරූපයක් Upload කර හෝ Color/Mask Code ලබා දී AI මගින් පසුබිම (Background) සම්පූර්ණයෙන් ඉවත් කරන්න.
+          </p>
+        </div>
+        <button onclick="openTool('bg')" class="w-full rgb-btn py-3 rounded-xl text-sm">
+          Open BG Remover →
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Interactive AI Workspace Studio -->
+  <section id="studio" class="relative z-10 py-14 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <div class="rgb-border-box p-6 sm:p-10">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-6 mb-8">
+        <div>
+          <h2 class="font-cyber text-2xl sm:text-3xl font-bold rgb-text">
+            CS AI WORKSPACE STUDIO
+          </h2>
+          <p class="text-slate-400 text-xs sm:text-sm mt-1">
+            Type Prompt හෝ Code ලබා දී සජීවීව නිර්මාණය කරන්න
+          </p>
+        </div>
+
+        <!-- Mode Tabs -->
+        <div class="flex flex-wrap gap-2 bg-black/50 p-1.5 rounded-xl border border-white/10">
+          <button id="tab-photo" onclick="switchTab('photo')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition rgb-btn">
+            🎨 AI Photo
+          </button>
+          <button id="tab-video" onclick="switchTab('video')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition">
+            🎬 AI Video
+          </button>
+          <button id="tab-bg" onclick="switchTab('bg')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition">
+            ✂️ BG Remove
+          </button>
+        </div>
+      </div>
+
+      <!-- PANEL 1: AI PHOTO CREATOR -->
+      <div id="panel-photo" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-5">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-cyan-300 mb-2">
+              Input Mode (Type Text or Code)
+            </label>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="setPhotoInputMode('text')" id="photoModeText" class="py-2 px-3 rounded-lg bg-cyan-500/20 border border-cyan-400 text-cyan-200 text-xs font-bold">
+                ✍️ Text Prompt
+              </button>
+              <button onclick="setPhotoInputMode('code')" id="photoModeCode" class="py-2 px-3 rounded-lg bg-white/5 border border-white/10 text-slate-400 text-xs font-bold">
+                💻 JSON / AI Code
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label id="photoPromptLabel" class="block text-sm font-semibold text-slate-200 mb-2">
+              ඔබට සාදාගැනීමට අවශ්‍ය ඡායාරූපය විස්තර කරන්න:
+            </label>
+            <textarea id="photoInput" rows="4" class="w-full rounded-xl bg-black/60 border border-white/15 p-3.5 text-sm text-white focus:outline-none focus:border-cyan-400 font-mono" placeholder="උදා: Futuristic cyberpunk lion with neon RGB lights in Sri Lanka..."></textarea>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">AI Style</label>
+              <select id="photoStyle" class="w-full rounded-xl bg-black/60 border border-white/15 p-2.5 text-xs text-white">
+                <option value="cyberpunk">Cyberpunk RGB</option>
+                <option value="nebula">Cosmic Nebula 3D</option>
+                <option value="matrix">Digital Matrix Art</option>
+                <option value="sunset">Neon Synthwave</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Quick Sample</label>
+              <button onclick="fillPhotoSample()" class="w-full rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 p-2.5 text-xs font-semibold text-amber-300">
+                ⚡ Load Sample Code
+              </button>
+            </div>
+          </div>
+
+          <button onclick="generateAIPhoto()" class="w-full rgb-btn py-3.5 rounded-xl text-sm font-bold">
+            ✨ Generate AI Photo
+          </button>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col items-center">
+          <div class="w-full rounded-2xl overflow-hidden border border-white/15 bg-black/70 relative aspect-video flex items-center justify-center">
+            <canvas id="photoOutputCanvas" width="800" height="450" class="w-full h-full object-contain"></canvas>
+            <div id="photoLoading" class="hidden absolute inset-0 bg-black/80 backdrop-blur-sm flex flex-col items-center justify-center">
+              <div class="w-12 h-12 rounded-full border-4 border-t-cyan-400 border-r-pink-500 border-b-amber-400 border-l-transparent animate-spin mb-3"></div>
+              <p class="font-cyber text-sm rgb-text font-bold">RENDERING AI IMAGE...</p>
+            </div>
+          </div>
+          <div class="w-full flex items-center justify-between mt-4">
+            <span id="photoStatus" class="text-xs text-slate-400">Ready to generate AI Photo</span>
+            <button onclick="downloadCanvas('photoOutputCanvas', 'CS-AI-TECH-Photo.png')" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white transition">
+              ⬇️ Download Photo
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 2: AI VIDEO CREATOR -->
+      <div id="panel-video" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-5">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-pink-400 mb-2">
+              Video Prompt or Scene Code
+            </label>
+            <textarea id="videoInput" rows="4" class="w-full rounded-xl bg-black/60 border border-white/15 p-3.5 text-sm text-white focus:outline-none focus:border-pink-400 font-mono" placeholder='Type prompt or code e.g. {"scene": "warp_speed", "text": "CS AI TECH", "fps": 60}'></textarea>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Animation Engine</label>
+              <select id="videoEngine" class="w-full rounded-xl bg-black/60 border border-white/15 p-2.5 text-xs text-white">
+                <option value="warp">RGB Galaxy Warp</option>
+                <option value="wave">Neon Audio Wave</option>
+                <option value="particles">AI Neural Network</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Preset Code</label>
+              <button onclick="fillVideoSample()" class="w-full rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 p-2.5 text-xs font-semibold text-pink-300">
+                ⚡ Load Video Code
+              </button>
+            </div>
+          </div>
+
+          <button onclick="generateAIVideo()" class="w-full rgb-btn py-3.5 rounded-xl text-sm font-bold">
+            🎬 Render Live AI Video
+          </button>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col items-center">
+          <div class="w-full rounded-2xl overflow-hidden border border-white/15 bg-black relative aspect-video">
+            <canvas id="videoOutputCanvas" width="800" height="450" class="w-full h-full object-cover"></canvas>
+            <div class="absolute top-3 right-3 px-3 py-1 rounded-full bg-black/70 border border-white/15 text-[11px] font-bold text-emerald-400 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              LIVE RENDER 60FPS
+            </div>
+          </div>
+          <div class="w-full flex items-center justify-between mt-4">
+            <span id="videoStatus" class="text-xs text-slate-400">Live AI Video Engine Active</span>
+            <button onclick="recordVideoClip()" id="recordBtn" class="px-4 py-2 rounded-lg bg-pink-600 hover:bg-pink-500 text-xs font-bold text-white transition">
+              ⏺️ Export Video (.webm)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 3: AI BACKGROUND REMOVER -->
+      <div id="panel-bg" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-5">
+          <div>
+            <label class="block text-sm font-semibold text-slate-200 mb-2">
+              1. ඡායාරූපයක් තෝරන්න (Upload Image):
+            </label>
+            <input type="file" id="bgImageUpload" accept="image/*" onchange="handleBgImageUpload(event)" class="w-full text-xs text-slate-300 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-cyan-500/20 file:text-cyan-300 hover:file:bg-cyan-500/30 bg-black/60 border border-white/15 rounded-xl p-2" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1.5">
+              2. AI Removal Command / Tolerance Code:
+            </label>
+            <input type="text" id="bgCodeInput" value='{"action": "remove_bg", "tolerance": 45, "edge_smooth": true}' class="w-full rounded-xl bg-black/60 border border-white/15 p-3 text-xs font-mono text-emerald-300 focus:outline-none focus:border-emerald-400" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs text-slate-400 mb-1">
+              <span>AI Edge Sensitivity</span>
+              <span id="toleranceVal">45%</span>
+            </div>
+            <input type="range" id="bgTolerance" min="10" max="120" value="45" oninput="updateBgTolerance(this.value)" class="w-full accent-cyan-400" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="loadDemoSub
